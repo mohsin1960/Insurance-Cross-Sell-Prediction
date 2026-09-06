@@ -25,6 +25,7 @@ class Predictor:
         y_pred = self.pipeline.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
         class_report = classification_report(y_test, y_pred)
+        report_dict = classification_report(y_test, y_pred, output_dict=True)
         roc_auc = roc_auc_score(y_test, y_pred)
-        
-        return accuracy, class_report, roc_auc
+
+        return accuracy, class_report, roc_auc, report_dict
