@@ -129,4 +129,200 @@ Accuracy → 83.33%
 Recall   → 56%
 ```
 
+# DVC & MLflow
+
+This project uses **DVC (Data Version Control)** for dataset/model versioning and **MLflow** for tracking machine-learning experiments, parameters, metrics, and models.
+
+Together, they help make ML workflows **reproducible, collaborative, and easier to manage**.
+
+## 📦 Data Version Control (DVC)
+
+Git is excellent for source code, but it is not ideal for large datasets and binary files. **DVC** keeps large data outside the Git repository while storing lightweight metadata in Git.
+
+### Why DVC?
+
+* Version large datasets and ML models
+* Keep Git repositories lightweight
+* Track changes to data over time
+* Store data in S3, GCS, Azure Blob Storage, or other remote storage
+* Reproduce previous data versions
+* Collaborate easily with a team
+
+### Installation
+
+```bash
+pip install dvc
+```
+
+### Initialize DVC
+
+```bash
+dvc init
+```
+
+### Track Data
+
+```bash
+dvc add data
+```
+
+This creates DVC metadata files while keeping the actual data out of Git.
+
+### Configure Remote Storage
+
+```bash
+dvc remote add -d <remote_name> <remote_storage_path>
+```
+
+Example:
+
+```bash
+dvc remote add -d myremote s3://mybucket/mydata
+```
+
+### Commit DVC Configuration
+
+```bash
+git add .dvc/config data.dvc .gitignore
+git commit -m "Configure DVC"
+```
+
+### Push Data
+
+```bash
+dvc push
+```
+
+Push the corresponding Git changes as well:
+
+```bash
+git push origin main
+```
+
+### Pull Data
+
+To download the version of the data referenced by the current Git commit:
+
+```bash
+dvc pull
+```
+
+> **Note:** DVC can also be used to version ML models in the same way as datasets.
+
+---
+
+## 📊 MLflow
+
+**MLflow** tracks the ML model lifecycle by recording parameters, metrics, artifacts, and models for each training run.
+
+This makes it easier to:
+
+* Reproduce model training
+* Compare model versions
+* Track parameters and metrics
+* Store trained models and artifacts
+* Collaborate without losing experiment history
+* Identify the best-performing model
+
+### Installation
+
+```bash
+pip install mlflow
+```
+
+### Basic Tracking Example
+
+Add MLflow tracking to your training script:
+
+```python
+import mlflow
+
+with mlflow.start_run():
+
+    # Log parameters
+    mlflow.log_param("learning_rate", learning_rate)
+    mlflow.log_param("epochs", epochs)
+
+    # Train model
+    model.fit(X_train, y_train)
+
+    # Evaluate model
+    accuracy = model.score(X_test, y_test)
+
+    # Log metrics
+    mlflow.log_metric("accuracy", accuracy)
+
+    # Log model
+    mlflow.sklearn.log_model(model, "model")
+```
+
+Start the MLflow UI with:
+
+```bash
+mlflow ui
+```
+
+Then open the displayed local URL in your browser to view and compare runs.
+
+---
+
+## 🔄 DVC + MLflow Workflow
+
+A typical ML workflow can be organized as:
+
+```text
+              Git
+               │
+       ┌───────┴────────┐
+       │                │
+   Source Code      DVC Metadata
+                        │
+                        ▼
+                 Remote Data
+                  (S3/GCS/etc.)
+                        │
+                        ▼
+                  Model Training
+                        │
+                        ▼
+                     MLflow
+                        │
+              ┌─────────┼─────────┐
+              ▼         ▼         ▼
+           Params    Metrics    Models
+```
+
+### Responsibilities
+
+| Tool               | Purpose                                            |
+| ------------------ | -------------------------------------------------- |
+| **Git**            | Version source code and configuration              |
+| **DVC**            | Version datasets and large ML artifacts            |
+| **MLflow**         | Track experiments, parameters, metrics, and models |
+| **Remote Storage** | Store large datasets/models                        |
+
+## 🚀 Key Benefits
+
+Using DVC and MLflow together provides:
+
+* **Reproducibility** — recreate training using the same code and data versions.
+* **Traceability** — understand which data, parameters, and code produced a model.
+* **Collaboration** — share datasets, experiments, and models across teams.
+* **Versioning** — maintain history for both data and models.
+* **Experiment Tracking** — compare training runs and identify the best model.
+
+## 📝 Summary
+
+**Git + DVC + MLflow** provides a practical foundation for managing ML projects:
+
+```text
+Git       → Code & Configuration
+DVC       → Data & Large Files
+MLflow    → Experiments & Models
+Storage   → Large Data & Artifacts
+```
+
+Together, these tools help maintain a clean, reproducible, and collaborative machine-learning workflow.
+
+
 Reference: https://towardsdatascience.com/machine-learning-operations-mlops-for-beginners-a5686bfe02b2/
