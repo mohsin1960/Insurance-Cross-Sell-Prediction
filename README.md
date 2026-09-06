@@ -423,5 +423,90 @@ Using a Makefile provides:
 * **Easy project maintenance**
 
 
+# FastAPI Model Serving
+
+**FastAPI** is a modern, high-performance Python framework for building APIs. In this project, it is used to expose the trained machine learning model through a REST API.
+
+## 📦 Installation
+
+Install FastAPI and Uvicorn:
+
+```bash
+pip install fastapi uvicorn
+```
+
+## 🚀 API Application
+
+The API is defined in `app.py` and loads the trained model from:
+
+```text
+models/model.pkl
+```
+
+It provides two endpoints:
+
+| Endpoint   | Method | Description                           |
+| ---------- | ------ | ------------------------------------- |
+| `/`        | GET    | Health check and model version        |
+| `/predict` | POST   | Generate a prediction from input data |
+
+### Input Features
+
+The `/predict` endpoint accepts:
+
+```text
+Gender
+Age
+HasDrivingLicense
+RegionID
+Switch
+PastAccident
+AnnualPremium
+```
+
+### Example Response
+
+```json
+{
+  "predicted_class": 1
+}
+```
+
+## ▶️ Run the API
+
+Start the FastAPI development server:
+
+```bash
+uvicorn app:app --reload
+```
+
+The API will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation is available at:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+You can use the Swagger UI to test the `/predict` endpoint directly from your browser.
+
+## 📁 Project Structure
+
+```text
+.
+├── app.py
+├── models/
+│   └── model.pkl
+├── requirements.txt
+└── ...
+```
+
+
+
+
 
 Reference: https://towardsdatascience.com/machine-learning-operations-mlops-for-beginners-a5686bfe02b2/
