@@ -325,4 +325,103 @@ Storage   → Large Data & Artifacts
 Together, these tools help maintain a clean, reproducible, and collaborative machine-learning workflow.
 
 
+# Makefile
+
+This project uses a **Makefile** to automate common development and MLOps tasks such as environment setup, running the application, starting MLflow, testing, and cleanup.
+
+## 📋 Available Commands
+
+| Command       | Description                                             |
+| ------------- | ------------------------------------------------------- |
+| `make setup`  | Create the virtual environment and install dependencies |
+| `make run`    | Run `main.py` using the project virtual environment     |
+| `make mlflow` | Start the MLflow tracking UI                            |
+| `make test`   | Run tests using `pytest`                                |
+| `make clean`  | Remove Python and pytest cache files                    |
+| `make remove` | Delete the virtual environment                          |
+
+## 🛠️ Makefile
+
+### Windows
+
+```makefile
+python = venv/Scripts/python
+pip = venv/Scripts/pip
+
+setup:
+	python -m venv venv
+	$(python) -m pip install --upgrade pip
+	$(pip) install -r requirements.txt
+
+run:
+	$(python) main.py
+
+mlflow:
+	venv/Scripts/mlflow ui
+
+test:
+	$(python) -m pytest
+
+clean:
+	@if exist steps\__pycache__ (rmdir /s /q steps\__pycache__)
+	@if exist __pycache__ (rmdir /s /q __pycache__)
+	@if exist .pytest_cache (rmdir /s /q .pytest_cache)
+	@if exist tests\__pycache__ (rmdir /s /q tests\__pycache__)
+
+remove:
+	@if exist venv (rmdir /s /q venv)
+```
+
+## 🚀 Usage
+
+Run the required command from the project root:
+
+```bash
+make setup
+```
+
+Run the application:
+
+```bash
+make run
+```
+
+Start MLflow:
+
+```bash
+make mlflow
+```
+
+Run tests:
+
+```bash
+make test
+```
+
+Clean cache files:
+
+```bash
+make clean
+```
+
+Remove the virtual environment:
+
+```bash
+make remove
+```
+
+> **Windows Note:** `make` is not included with Windows by default. Install GNU Make or use Git Bash/WSL to run these commands. Alternatively, the commands in the Makefile can be executed directly from PowerShell.
+
+## 🎯 Benefits
+
+Using a Makefile provides:
+
+* **Automation** of repetitive commands
+* **Consistency** across development environments
+* **Simpler workflows** with short commands
+* **Fewer manual errors**
+* **Easy project maintenance**
+
+
+
 Reference: https://towardsdatascience.com/machine-learning-operations-mlops-for-beginners-a5686bfe02b2/
