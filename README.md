@@ -505,7 +505,87 @@ You can use the Swagger UI to test the `/predict` endpoint directly from your br
 └── ...
 ```
 
+# Evidently AI Monitoring
 
+[Evidently AI](https://www.evidentlyai.com/) is an open-source tool used in MLOps to **monitor data quality, data drift, target drift, and model performance** over time.
+
+It helps identify changes in incoming data that may affect model accuracy and indicates when **model retraining** may be required.
+
+## Installation
+
+Install Evidently using pip:
+
+```bash
+pip install evidently
+```
+
+Or install the latest development version:
+
+```bash
+pip install evidently @ git+https://github.com/evidentlyai/evidently.git
+```
+
+## Run Monitoring
+
+Run the `monitor.ipynb` notebook to compare reference/test data and generate monitoring reports.
+
+The monitoring process:
+
+```text
+Training Data ──┐
+                ├──> Evidently ──> Drift & Quality Report
+Test Data ──────┤
+                │
+Production Data ┘
+```
+
+The notebook:
+
+* Loads the trained model.
+* Loads training, test, and production data.
+* Cleans the data using the project `Cleaner`.
+* Generates model predictions.
+* Configures numerical and categorical features using `ColumnMapping`.
+* Detects **data drift**.
+* Checks **data quality**.
+* Detects **target/prediction drift**.
+* Saves the monitoring report as `test_drift.html`.
+
+## Monitoring Report
+
+The generated HTML report provides visual insights into changes in the data and helps identify potential problems in production.
+
+For production monitoring, the script should be run regularly on newly collected production data.
+
+## Why Evidently?
+
+Evidently helps us answer:
+
+* Has the incoming data changed?
+* Are there data-quality problems?
+* Has the target or prediction distribution changed?
+* Is the model still performing reliably?
+* Should the model be retrained?
+
+## MLOps Workflow
+
+```text
+Data → Cleaning → Training → Model
+                         ↓
+                    MLflow / DVC
+                         ↓
+                    Deployment
+                         ↓
+                  Production Data
+                         ↓
+                    Evidently
+                         ↓
+               Drift / Quality Check
+                         ↓
+                 Retrain if Needed
+```
+
+With Evidently monitoring, the MLOps project can continuously check the health of the data and model after deployment.
 
 
 
